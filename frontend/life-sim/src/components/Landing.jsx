@@ -1,15 +1,27 @@
-import React from 'react'
+import React,{useEffect, useRef} from 'react'
 import '../App.css'
 import bg_music from '../assets/bg_music.mp3'
 
 function Landing() {
+  const audioRef=useRef(null);
+
+  const playAudio = () =>{
+    audioRef.current.play();
+  };
+
+  useEffect(()=>{
+    playAudio();
+    console.log("Audio Works");
+    audioRef.current.muted=false;
+  },[]);
+
   return (
     <div className="relative bg-[#FEF3E2] w-full h-screen overflow-hidden">
       <div className="bg-blob bg-[#FAB12F] -top-25 -left-25"></div>
       <div className="bg-blob bg-[#FA812F] -bottom-30 -right-25 animation-delay-2000"></div>
       <div className="bg-blob bg-[#DD0303] top-[30%] left-[60%] animation-delay-4000"></div>
 
-      <audio src={bg_music} autoPlay={true}></audio>
+      <audio ref={audioRef} src={bg_music} loop autoPlay={true} muted></audio>
 
       <div className="relative z-10 flex flex-col w-full items-center justify-center h-[90vh] text-center px-4">
         
